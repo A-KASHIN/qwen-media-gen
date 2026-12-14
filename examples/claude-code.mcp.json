@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "qwen-media-gen": {
+      "command": "python",
+      "args": [
+        "<PATH_TO_REPO>/media_gen.py",
+        "--mcp"
+      ]
+    }
+  }
+}

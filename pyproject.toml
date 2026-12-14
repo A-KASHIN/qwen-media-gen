@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-media-gen"
+version = "0.1.0"
+description = "MCP server for Qwen Cloud Token Plan: image generation, video generation, AI video editing and ffmpeg montage"
+requires-python = ">=3.9"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+keywords = [
+    "mcp",
+    "qwen",
+    "token-plan",
+    "video-generation",
+    "image-generation",
+    "ffmpeg",
+]
+authors = [
+    { name = "A-KASHIN" }
+]
+
+[project.optional-dependencies]
+images = ["pillow>=9"]
+
+[project.urls]
+Homepage = "https://github.com/A-KASHIN/qwen-media-gen"
+Repository = "https://github.com/A-KASHIN/qwen-media-gen"
+
+[project.scripts]
+qwen-media-gen = "qwen_media_gen.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

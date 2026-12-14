@@ -1,0 +1,29 @@
+# DSH bundle insert row for the MCP client plugin.
+#
+# This is a single entry intended to be added to the bundles list of a DSH
+# agent preset/profile. It is a PLACEHOLDER template only — replace
+# <PATH_TO_REPO> with the absolute path to your local clone of this repository.
+# (Forward slashes work on Windows too; or use your OS path separator.)
+#
+# The `name` is the official DSH MCP-client plugin. The server itself is a
+# plain stdio subprocess: `python <PATH_TO_REPO>/media_gen.py --mcp`.
+
+- id: qwen-media-gen-mcp
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: qwen-media-gen
+    transport: stdio
+    command: python
+    args:
+      - <PATH_TO_REPO>/media_gen.py
+      - "--mcp"
+    failOnStartupError: false
+    # Long async video calls (generate_video / polling) can exceed the bridge's
+    # default tool-call timeout. Raise it here so the client does not cut a
+    # running render off mid-call. Optional but recommended for video use:
+    # toolCallTimeoutMs: 300000
+    #
+    # If DSH does not forward your shell environment to stdio children, supply
+    # the Token Plan key explicitly (or rely on ~/.qwen/settings.json):
+    # env:
+    #   QWEN_MEDIA_GEN_API_KEY: "sk-sp-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"

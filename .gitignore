@@ -1,0 +1,17 @@
+# packaging / build artifacts
+dist/
+build/
+*.egg-info/
+
+# python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# virtual environments
+.venv/
+
+# generated media — never commit
+videos/
+images/
+montage/
