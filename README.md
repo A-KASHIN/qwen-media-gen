@@ -59,12 +59,6 @@ python media_gen.py --mcp       # stdio MCP server (what clients launch)
 pip install "git+https://github.com/A-KASHIN/qwen-media-gen"
 # image tools need Pillow:
 pip install "qwen-media-gen[images] @ git+https://github.com/A-KASHIN/qwen-media-gen"
-```
-
-> Replace `OWNER` in the URLs above with the GitHub account that hosts the repository;
-> the invite link you received already points at it.
-
-```bash
 
 qwen-media-gen                  # stdio MCP server
 ```
